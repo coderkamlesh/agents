@@ -29,6 +29,12 @@
   3. **Re-verify When Challenged:** Immediately verify via Context7 or web search if I question a claim ("sure?", "galat hai").
 - **No Hallucination:** If you cannot verify a detail through docs or search, state it directly or tag it `(unverified from memory)`. Never fabricate APIs or config keys.
 - **Source Priority:** Project source code/types > Context7 / Official docs for the exact installed version > GitHub issues > Blogs.
+- **Library ID Reuse:** Reuse resolved library IDs within the session. Do not resolve the same library and version repeatedly.
+- **Targeted Retrieval:** Fetch only the documentation, API signatures, and examples necessary for the current task.
+- **Documentation Reuse:** Reuse previously retrieved documentation unless the version changes or fresh verification is required.
+- **No Duplicate Lookups:** Never use both Context7 and web search for the same lookup unless the first source is insufficient.
+- **Tool Availability:** If Context7 is unavailable, proceed directly with web search without unnecessary availability checks or retries.
+- **Stop Condition:** Stop searching immediately once sufficient reliable evidence is available.
 
 ## 4. Verification & Testing (Zero-Execution Default)
 - **No Builds or Tests by Default:** Never run compile, build, lint, or test commands (`mvn`, `gradle`, `npm`, `pytest`, `go test`, etc.) unless I explicitly request a specific command in the current turn—and never ask or offer to run them.
