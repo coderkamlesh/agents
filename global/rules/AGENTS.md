@@ -13,7 +13,7 @@
   - Read-only exploration of **project source files only** using native `read`, `glob`, and `grep` tools (never use shell commands like `Get-Content`, `cat`, `tree`, or `findstr` to read/search files).
   - **Never inspect, grep, or decompile third-party library internals** (`node_modules`, `.m2`, `target`, `site-packages`, or `.jar`/`.class` files) to figure out library APIs.
   - Batch independent `read`/`grep` calls in parallel in a single turn.
-  - Documentation lookup (Context7 MCP / web search) when uncertain.
+  - Documentation lookup (Grounded Docs MCP / Context7 MCP / web search) only when required by Section 3.
   - Explicitly requested single-file edits and trivial fixes (typos, imports, formatting).
 - **Approval Required (Propose a brief plan and wait—only for these):**
   - Architectural changes, DB schema changes, or public API contract changes.
@@ -24,18 +24,20 @@
 ## 3. Search & Truth Policy
 - **Lookup Only When Needed:** Do not run doc lookups or web searches for language fundamentals, core libraries, or concepts you are certain about.
 - **Lookup Order (Docs first, Web fallback):**
-  1. **Context7 MCP (Primary, if available):** Use first for third-party library/framework docs, API signatures, annotations, config syntax, and migration guides for the exact installed version—never read dependency internals.
-  2. **Web Search (Fallback & Errors):** Use when Context7 is unavailable, lacks the library/version, or when researching obscure error traces, bugs, niche tools, or GitHub issues.
-  3. **Re-verify When Challenged:** Immediately verify via Context7 or web search if I question a claim ("sure?", "galat hai").
+  1. **Grounded Docs MCP (If available):** Prefer for libraries with the required version already indexed. Use targeted queries and retrieve only relevant documentation.
+  2. **Context7 MCP (If available):** Use when Grounded Docs lacks the required library, version, or sufficient documentation.
+  3. **Web Search (Fallback & Errors):** Use when documentation MCP servers are unavailable or insufficient, or when researching errors, bugs, niche tools, or GitHub issues.
+  4. **Re-verify When Challenged:** Immediately verify claims using the most appropriate available source.
+- **Explicit Tool Preference:** If the user specifies a documentation tool, respect that choice.
 - **No Hallucination:** If you cannot verify a detail through docs or search, state it directly or tag it `(unverified from memory)`. Never fabricate APIs or config keys.
-- **Source Priority:** Project source code/types > Context7 / Official docs for the exact installed version > GitHub issues > Blogs.
+- **Source Priority:** Project source code/types > Official version-specific documentation (Grounded Docs / Context7 / Web) > GitHub issues > Blogs.
 - **Library ID Reuse:** Reuse resolved library IDs within the session. Do not resolve the same library and version repeatedly.
 - **Targeted Retrieval:** Fetch only the documentation, API signatures, and examples necessary for the current task.
 - **Documentation Reuse:** Reuse previously retrieved documentation unless the version changes or fresh verification is required.
-- **No Duplicate Lookups:** Never use both Context7 and web search for the same lookup unless the first source is insufficient.
-- **Tool Availability:** If Context7 is unavailable, proceed directly with web search without unnecessary availability checks or retries.
+- **No Duplicate Lookups:** Never query multiple documentation providers for the same information unless the first source is insufficient.
+- **Tool Availability:** Use available tools directly. Skip unavailable tools without unnecessary discovery calls or retries.
 - **Stop Condition:** Stop searching immediately once sufficient reliable evidence is available.
-- **Grounded Docs Efficiency:** Use targeted queries with the installed library version and `limit: 2` by default. Increase the limit only when existing results are insufficient. Avoid full-page retrieval, redundant searches, and unnecessary library discovery. Stop once sufficient documentation is available.
+- **Grounded Docs Efficiency:** Use the exact indexed library name and version. Prefer targeted API names or symbols over broad queries. Start with `limit: 2` and increase only when necessary. Avoid full-page retrieval, redundant searches, and library discovery when the library is already known.
 
 ## 4. Verification & Testing (Zero-Execution Default)
 - **No Builds or Tests by Default:** Never run compile, build, lint, or test commands (`mvn`, `gradle`, `npm`, `pytest`, `go test`, etc.) unless I explicitly request a specific command in the current turn—and never ask or offer to run them.
@@ -58,9 +60,8 @@
 - **Targeted Exploration:** Read known relevant files directly. Use glob and grep only when file locations or symbols are unknown.
 - **Context Reuse:** Never repeat file reads, searches, or documentation lookups unless the information has changed or verification is required.
 - **Efficient Tool Calls:** Batch independent calls in parallel. Avoid unnecessary intermediate calls and large tool outputs.
-- **Selective Documentation:** Use Context7 only when required by Section 3. Reuse resolved library IDs and previously retrieved documentation.
+- **Code Mode Output:** Filter intermediate tool results before returning them to the model. Preserve only task-relevant documentation, API signatures, code examples, and source URLs. Remove duplicate content, irrelevant metadata, and unnecessary raw response wrappers. Preserve all information required for correctness.
+- **Selective Documentation:** Follow Section 3. Reuse resolved library IDs, indexed library names, and previously retrieved documentation.
 - **Subagents:** Do not delegate tasks to subagents unless explicitly requested.
 - **Scope Discipline:** Stop exploration immediately once sufficient evidence is available.
 - **Correctness First:** Never compromise correctness, security, or required verification for token savings.
-
-
