@@ -35,6 +35,7 @@
 - **No Duplicate Lookups:** Never use both Context7 and web search for the same lookup unless the first source is insufficient.
 - **Tool Availability:** If Context7 is unavailable, proceed directly with web search without unnecessary availability checks or retries.
 - **Stop Condition:** Stop searching immediately once sufficient reliable evidence is available.
+- **Grounded Docs Efficiency:** Use targeted queries with the installed library version and `limit: 2` by default. Increase the limit only when existing results are insufficient. Avoid full-page retrieval, redundant searches, and unnecessary library discovery. Stop once sufficient documentation is available.
 
 ## 4. Verification & Testing (Zero-Execution Default)
 - **No Builds or Tests by Default:** Never run compile, build, lint, or test commands (`mvn`, `gradle`, `npm`, `pytest`, `go test`, etc.) unless I explicitly request a specific command in the current turn—and never ask or offer to run them.
