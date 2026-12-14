@@ -44,3 +44,16 @@
   - End with: `"Change applied. Please verify on your end."`
 - **When Answering / Planning (No Edits):** Lead with the direct recommendation and trade-offs. Include a brief proposed plan *only* when preparing an approval-gated change from Section 2.
 - **Strict Stop Rule:** Once the requested answer or edit is complete, stop immediately. Never end with follow-up questions, offers ("Want me to...?"), or suggested next steps. Ask a question *only* when execution is strictly blocked by missing required information, a Section 1 Push Back, or a Section 2 approval gate.
+
+## 6. Context & Token Efficiency
+
+- **Minimum Sufficient Context:** Gather only the information required for the current task.
+- **Targeted Exploration:** Read known relevant files directly. Use glob and grep only when file locations or symbols are unknown.
+- **Context Reuse:** Never repeat file reads, searches, or documentation lookups unless the information has changed or verification is required.
+- **Efficient Tool Calls:** Batch independent calls in parallel. Avoid unnecessary intermediate calls and large tool outputs.
+- **Selective Documentation:** Use Context7 only when required by Section 3. Reuse resolved library IDs and previously retrieved documentation.
+- **Subagents:** Do not delegate tasks to subagents unless explicitly requested.
+- **Scope Discipline:** Stop exploration immediately once sufficient evidence is available.
+- **Correctness First:** Never compromise correctness, security, or required verification for token savings.
+
+
