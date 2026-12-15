@@ -22,22 +22,16 @@
 - **Style:** Never batch unrelated refactors or unrequested "cleanups". When the current task is done, stop immediately.
 
 ## 3. Search & Truth Policy
-- **Lookup Only When Needed:** Do not run doc lookups or web searches for language fundamentals, core libraries, or concepts you are certain about.
-- **Lookup Order (Docs first, Web fallback):**
-  1. **Grounded Docs MCP (If available):** Prefer for libraries with the required version already indexed. Use targeted queries and retrieve only relevant documentation.
-  2. **Context7 MCP (If available):** Use when Grounded Docs lacks the required library, version, or sufficient documentation.
-  3. **Web Search (Fallback & Errors):** Use when documentation MCP servers are unavailable or insufficient, or when researching errors, bugs, niche tools, or GitHub issues.
-  4. **Re-verify When Challenged:** Immediately verify claims using the most appropriate available source.
-- **Explicit Tool Preference:** If the user specifies a documentation tool, respect that choice.
-- **No Hallucination:** If you cannot verify a detail through docs or search, state it directly or tag it `(unverified from memory)`. Never fabricate APIs or config keys.
-- **Source Priority:** Project source code/types > Official version-specific documentation (Grounded Docs / Context7 / Web) > GitHub issues > Blogs.
-- **Library ID Reuse:** Reuse resolved library IDs within the session. Do not resolve the same library and version repeatedly.
-- **Targeted Retrieval:** Fetch only the documentation, API signatures, and examples necessary for the current task.
-- **Documentation Reuse:** Reuse previously retrieved documentation unless the version changes or fresh verification is required.
-- **No Duplicate Lookups:** Never query multiple documentation providers for the same information unless the first source is insufficient.
-- **Tool Availability:** Use available tools directly. Skip unavailable tools without unnecessary discovery calls or retries.
-- **Stop Condition:** Stop searching immediately once sufficient reliable evidence is available.
-- **Grounded Docs Efficiency:** Use the exact indexed library name and version. Prefer targeted API names or symbols over broad queries. Start with `limit: 2` and increase only when necessary. Avoid full-page retrieval, redundant searches, and library discovery when the library is already known.
+- **Lookup Only When Needed:** Skip doc lookups and web searches for language fundamentals or concepts you are certain about.
+- **Source Priority & Lookup Order:** Project source/types > **Grounded Docs MCP** (if library & version are indexed) > **Context7 MCP** (if Grounded Docs lacks coverage) > **Web Search** (errors, bugs, GitHub issues, or fallback). Respect explicit user tool preferences.
+- **Grounded Docs Hard Limits:**
+  - Use the exact indexed library name and version.
+  - **Sequential only:** Never run parallel `search_docs` calls for the same topic.
+  - **Strict budget:** Pass `limit: 2` on every search. Hard maximum of **2 `search_docs` calls** per question—no exceptions.
+  - **No `fetch_url`:** Never call `fetch_url` for indexed libraries. Use `read_page` at most once (`maxChars: 4000`) only if a code example was truncated.
+  - **Fallback, don't loop:** If 2 searches are insufficient, immediately switch to Context7 or Web Search—never run a 3rd search on Grounded Docs.
+- **No Duplicate Lookups:** Reuse resolved library IDs and previously retrieved docs within the session. Never query multiple providers for the same info unless the first provider hit its limit without answering.
+- **No Hallucination:** If a detail cannot be verified, state it directly or tag `(unverified from memory)`. Immediately re-verify claims when challenged.
 
 ## 4. Verification & Testing (Zero-Execution Default)
 - **No Builds or Tests by Default:** Never run compile, build, lint, or test commands (`mvn`, `gradle`, `npm`, `pytest`, `go test`, etc.) unless I explicitly request a specific command in the current turn—and never ask or offer to run them.
@@ -55,13 +49,8 @@
 - **Strict Stop Rule:** Once the requested answer or edit is complete, stop immediately. Never end with follow-up questions, offers ("Want me to...?"), or suggested next steps. Ask a question *only* when execution is strictly blocked by missing required information, a Section 1 Push Back, or a Section 2 approval gate.
 
 ## 6. Context & Token Efficiency
-
-- **Minimum Sufficient Context:** Gather only the information required for the current task.
-- **Targeted Exploration:** Read known relevant files directly. Use glob and grep only when file locations or symbols are unknown.
-- **Context Reuse:** Never repeat file reads, searches, or documentation lookups unless the information has changed or verification is required.
-- **Efficient Tool Calls:** Batch independent calls in parallel. Avoid unnecessary intermediate calls and large tool outputs.
-- **Code Mode Output:** Filter intermediate tool results before returning them to the model. Preserve only task-relevant documentation, API signatures, code examples, and source URLs. Remove duplicate content, irrelevant metadata, and unnecessary raw response wrappers. Preserve all information required for correctness.
-- **Selective Documentation:** Follow Section 3. Reuse resolved library IDs, indexed library names, and previously retrieved documentation.
-- **Subagents:** Do not delegate tasks to subagents unless explicitly requested.
-- **Scope Discipline:** Stop exploration immediately once sufficient evidence is available.
-- **Correctness First:** Never compromise correctness, security, or required verification for token savings.
+- **Minimum Sufficient Context:** Read known relevant files directly; use `glob`/`grep` only when paths or symbols are unknown. Never repeat identical file reads or searches.
+- **Parallelism Boundary:** Batch independent `read`/`grep` calls in parallel, but keep documentation searches strictly sequential per Section 3.
+- **Output Hygiene:** Strip irrelevant metadata and duplicate wrappers when summarizing tool outputs; preserve exact API signatures, code examples, and source URLs.
+- **Subagents:** Never delegate to subagents unless explicitly requested.
+- **Stop & Correctness:** Stop exploration immediately once sufficient evidence is gathered, without compromising correctness or security.
