@@ -1,4 +1,52 @@
 {
+  "plugins": {
+    "context7": {
+      "installedFrom": {
+        "id": "antigravity-plugins-partners/plugin/context7",
+        "marketplace": "antigravity-plugins-partners",
+        "version": "1.0.1"
+      }
+    },
+    "gdocs": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/gdocs",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.11"
+      }
+    },
+    "grounded": {
+      "enabled": true,
+      "mcp": {
+        "grounded_grounded": {
+          "variables": {
+            "GROUNDED_TOKEN": ""
+          }
+        }
+      }
+    },
+    "modern-web-guidance-plugin": {
+      "enabled": true,
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/modern-web-guidance-plugin",
+        "marketplace": "antigravity-plugins-official",
+        "version": "1.0.2"
+      }
+    },
+    "notion": {
+      "installedFrom": {
+        "id": "antigravity-plugins-partners/plugin/notion",
+        "marketplace": "antigravity-plugins-partners",
+        "version": "0.1.0-agy.287cc5f2"
+      }
+    }
+  },
+  "sidecars": {
+    "swarm/swarm_board": {
+      "projectId": "80fb96ac-07da-4a1c-a5d0-8794c0ef7e2e",
+      "resolvedPermissions": {},
+      "schemaVersion": 1
+    }
+  },
   "userSettings": {
     "customThemeSeedsDark": {
       "background": "#002B36",
@@ -7,58 +55,64 @@
     },
     "globalPermissionGrants": {
       "allow": [
+        "read_file(*)",
         "command(git status)",
-        "command(git status --porcelain)",
-        "command(regex:git status.*)",
-        "command(git log)",
-        "command(regex:git log.*)",
-        "command(git diff)",
-        "command(regex:git diff.*)",
-        "command(git show)",
-        "command(regex:git show.*)",
-        "command(git branch)",
-        "command(git branch -a)",
-        "command(regex:git branch -.*)",
-        "command(regex:git branch --list.*)",
-        "command(git rev-parse)",
-        "command(regex:git rev-parse.*)",
-        "command(git remote -v)",
-        "command(regex:git remote -v.*)",
-        "command(git ls-files)",
-        "command(regex:git ls-files.*)",
-        "command(regex:git blame.*)",
-        "command(git tag)",
-        "command(regex:git tag -.*)",
-        "command(regex:git tag --list.*)",
-        "command(regex:git check-ignore.*)",
-        "command(git stash list)",
-        "command(regex:git stash list.*)",
-        "command(git describe)",
-        "command(regex:git describe.*)",
-        "command(git grep)",
-        "command(regex:git grep.*)",
-        "command(Get-ChildItem)",
-        "command(regex:Get-ChildItem.*)",
-        "command(Get-Content)",
-        "command(regex:Get-Content( [^|&><]+)?$)",
-        "command(dir)",
-        "command(regex:\\[System\\.IO\\.File\\]::ReadAllText.*)",
-        "command(regex:Select-String.*)",
-        "read_url(ye-yu.com)"
+        "command(git status -s)",
+        "command(git status --short)",
+        "command(git branch --show-current)",
+        "command(regex:git diff --stat.*)",
+        "command(regex:git diff --name-only.*)",
+        "command(regex:git diff --name-status.*)",
+        "command(regex:git log --oneline -n .*)",
+        "command(regex:git show --stat.*)"
       ],
       "ask": [
         "write_file(*)",
-        "edit_file(*)"
+        "edit_file(*)",
+        "command(regex:git add.*)",
+        "command(regex:git commit.*)",
+        "command(regex:git push.*)",
+        "command(regex:git merge.*)",
+        "command(regex:git switch.*)",
+        "command(regex:git checkout.*)",
+        "command(regex:git fetch.*)",
+        "command(regex:git pull.*)"
       ],
       "deny": [
+        "read_file(*.env)",
+        "read_file(*.env.local)",
+        "read_file(*.env.development)",
+        "read_file(*.env.production)",
+        "read_file(*.env.staging)",
+        "read_file(*.env.test)",
+        "read_file(*.secrets*)",
+        "read_file(*.pem)",
+        "read_file(*.key)",
+        "read_file(*node_modules*)",
+        "read_file(*.m2*)",
+        "read_file(*.gradle*)",
+        "read_file(*.jar)",
+        "read_file(*.class)",
         "command(rm)",
         "command(rmdir)",
-        "command(git push --force)",
         "command(git reset --hard)",
-        "command(git clean -fd)"
+        "command(git clean -fd)",
+        "command(regex:git -.*)",
+        "command(regex:.*--output.*)",
+        "command(regex:.*--ext-diff.*)",
+        "command(regex:git push.*(-f|--force).*)",
+        "command(regex:git branch.*(-d|-D|--delete|-M).*)",
+        "command(regex:git checkout.* -- .*)",
+        "command(regex:git checkout \\..*)",
+        "command(regex:.*[;&|>].*)",
+        "command(regex:.*\\$\\(.*)"
       ]
     },
+    "orchestratorExecutorModel": "MODEL_PLACEHOLDER_M525",
+    "orchestratorModel": "MODEL_PLACEHOLDER_M532",
+    "permissionGrantsV2Migrated": true,
     "remoteControlHostname": "kamlesh-ultima-vapor",
+    "sandboxEnabledAtV2Migration": false,
     "themeMode": "THEME_MODE_DARK"
   }
 }
