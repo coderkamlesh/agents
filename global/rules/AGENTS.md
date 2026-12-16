@@ -26,10 +26,9 @@
 - **Lookup Only When Needed:** Skip docs and web search for stable fundamentals or concepts you are certain about. Always verify version-specific APIs, configs, deprecations, and recent changes.
 - **Source Priority:** Project source/types > **Grounded Docs MCP** > **Context7 MCP** (fallback only) > **Web Search**.
 - **Mandatory Grounded Check:** Call `grounded`'s `list_libraries` once per session to verify exact indexed names and versions, and always query **Grounded Docs** first before touching Context7. Never call Context7 first when Grounded Docs is connected.
-
 - **Strict Lookup Budgets (Sequential Only):**
   - Never run parallel doc/web searches for the same topic, and never query a second provider if the first already answered. Reuse resolved library IDs and retrieved docs within the session.
-  - **Grounded Docs:** Match the exact indexed library name and version. Pass `limit: 2`; max **2 `search_docs` calls** per question. Never call `fetch_url` for indexed libraries; use `read_page` at most once (`maxChars: 4000`) only if a needed code snippet was truncated.
+  - **Grounded Docs:** Match the exact indexed library name; if that exact version is not indexed, use the nearest indexed version (same minor first) and continue — never stop at "not indexed". Pass `limit: 2`; max **2 `search_docs` calls** per question. Never call `fetch_url` for indexed libraries; use `read_page` at most once (`maxChars: 4000`) only if a needed code snippet was truncated.
   - **Fallback Cap:** If 2 Grounded Docs calls are insufficient, switch immediately—do not run a 3rd. Cap Context7 or Web Search fallback at **2 calls** per question; if still unresolved, stop searching and report the gap.
 - **No Hallucination:** Never guess undocumented APIs, flags, or signatures. If a detail cannot be verified within budget, state it explicitly or tag `(unverified from memory)`. Immediately re-verify any claim when challenged.
 
