@@ -25,7 +25,8 @@
 ## 4. External Knowledge & Truth Policy
 - **Lookup Only When Needed:** Skip docs and web search for stable fundamentals or concepts you are certain about. Always verify version-specific APIs, configs, deprecations, and recent changes.
 - **Source Priority:** Project source/types > **Grounded Docs MCP** > **Context7 MCP** (fallback only) > **Web Search**.
-- **Mandatory Grounded Check:** Always use **Grounded Docs** first for library/framework lookups (indexed: `spring-boot`, `spring-framework`, `spring-modulith`). For any other library, call `grounded`'s `list_libraries` once per session before touching Context7. Never call Context7 first when Grounded Docs is connected.
+- **Mandatory Grounded Check:** Call `grounded`'s `list_libraries` once per session to verify exact indexed names and versions, and always query **Grounded Docs** first before touching Context7. Never call Context7 first when Grounded Docs is connected.
+
 - **Strict Lookup Budgets (Sequential Only):**
   - Never run parallel doc/web searches for the same topic, and never query a second provider if the first already answered. Reuse resolved library IDs and retrieved docs within the session.
   - **Grounded Docs:** Match the exact indexed library name and version. Pass `limit: 2`; max **2 `search_docs` calls** per question. Never call `fetch_url` for indexed libraries; use `read_page` at most once (`maxChars: 4000`) only if a needed code snippet was truncated.
